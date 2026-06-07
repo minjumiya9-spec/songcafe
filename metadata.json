@@ -1,0 +1,6 @@
+{
+  "name": "The Slow Sip",
+  "description": "A warm, calm, and natural cafe experience curated for your quiet moments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

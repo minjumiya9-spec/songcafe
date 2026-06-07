@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>The Slow Sip | Warm & Organic Cafe</title>
+    
+    <!-- Link to Google Fonts & Global Styles -->
+    <link rel="stylesheet" href="/style.css" />
+
+    <!-- Tailwind Play CDN for immediate runtime responsive utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: '#6c2f00',
+                'primary-hover': '#532400',
+                accent: '#934b19',
+                'accent-hover': '#7b3d12',
+                beige: '#faf9f6',
+                'beige-dim': '#f4f3f1',
+                'beige-dark': '#efeeeb',
+                charcoal: '#1e1611',
+                'charcoal-muted': '#54433a',
+                sage: '#5e604d',
+                'sage-light': '#e1e1c9',
+              }
+            },
+            fontFamily: {
+              serif: ['Libre Caslon Text', 'Georgia', 'serif'],
+              sans: ['Source Sans 3', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            },
+            borderRadius: {
+              'brand-sm': '0.25rem',
+              'brand-md': '0.5rem',
+              'brand-lg': '0.75rem',
+              'brand-xl': '1.5rem',
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-brand-beige flex flex-col font-sans select-none antialiased">
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 w-full bg-[#faf9f6]/90 backdrop-blur-md border-b border-brand-beige-dark/50">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 h-18 flex items-center justify-between">
+        
+        <!-- Drawer Menu Trigger left -->
+        <button
+          id="menu-toggle-btn"
+          className="p-2 text-brand-charcoal hover:text-brand-accent transition-colors rounded-full hover:bg-brand-beige-dim"
+          aria-label="Toggle menu"
+          class="p-2 text-brand-charcoal hover:text-brand-accent transition-colors rounded-full hover:bg-brand-beige-dim cursor-pointer"
+        >
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Brand logo center -->
+        <a
+          href="#"
+          class="font-serif text-2xl md:text-3xl font-bold text-brand-primary hover:text-brand-accent transition-colors tracking-tight select-none"
+        >
+          The Slow Sip
+        </a>
+
+        <!-- Shopping Cart Trigger right -->
+        <button
+          id="cart-toggle-btn"
+          class="p-2 text-brand-charcoal hover:text-brand-accent transition-colors rounded-full hover:bg-brand-beige-dim relative cursor-pointer"
+          aria-label="Open cart"
+        >
+          <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+          <span
+            id="cart-count-badge"
+            class="hidden absolute -top-1 -right-1 bg-brand-accent text-brand-beige font-sans font-bold text-xs w-5 h-5 rounded-full items-center justify-center shadow-sm duration-300 transform scale-100"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="flex-1 w-full">
+      
+      <!-- Hero Banner image section -->
+      <section 
+        id="hero-section"
+        class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-brand-beige"
+      >
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80"
+            alt="Warm sunlit cafe interior with linen curtains"
+            referrerPolicy="no-referrer"
+            class="w-full h-full object-cover object-center filter sepia-[15%] brightness-[85%] contrast-[95%]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/65 via-brand-charcoal/30 to-brand-charcoal/40"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-rhythm px-6 py-20 md:py-32 flex flex-col items-center text-center">
+          <div class="max-w-2xl transform transition-all duration-700 translate-y-0">
+            
+            <!-- Headline Title -->
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-4 drop-shadow-[0_2px_15px_rgba(30,22,17,0.4)] leading-tight select-none">
+              천천히 스며드는 <br class="sm:hidden" />
+              여유, <br class="hidden sm:inline" />
+              <span class="text-brand-sage-light">The Slow Sip</span>
+            </h1>
+
+            <!-- Subtext descriptor -->
+            <p class="font-sans text-lg md:text-xl text-brand-beige font-light leading-relaxed mb-8 max-w-lg mx-auto drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)]">
+              A warm, calm, and natural experience curated for your quiet moments.
+            </p>
+
+            <!-- Visit Us Button -->
+            <div class="flex justify-center flex-wrap gap-4">
+              <button
+                id="hero-visit-us-btn"
+                class="px-8 py-3.5 bg-brand-accent hover:bg-brand-accent-hover text-brand-beige font-sans font-medium text-base rounded-full shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 group cursor-pointer"
+              >
+                <span>Visit Us</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-300"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom micro scroll notifier -->
+          <div class="absolute bottom-6 flex flex-col items-center cursor-pointer opacity-80">
+            <span class="font-sans text-xs text-brand-beige/80 tracking-widest uppercase mb-2">Scroll</span>
+            <div class="w-5 h-9 rounded-full border-2 border-brand-beige/50 flex justify-center p-1.5">
+              <div class="w-1 h-1.5 rounded-full bg-brand-beige animate-bounce"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Menu list section -->
+      <section 
+        id="menu-section"
+        class="py-16 md:py-24 bg-brand-beige px-4 sm:px-6 select-none"
+      >
+        <div class="max-w-2xl mx-auto flex flex-col items-center animate-fade-in">
+          
+          <!-- Section Title -->
+          <h2 class="font-serif text-3xl md:text-4xl text-brand-primary font-bold text-center mb-12 flex items-center gap-2">
+            Signature Menu
+          </h2>
+
+          <!-- Main Special Signature Latte Card (Rendered via JS) -->
+          <div id="main-special-container" class="w-full">
+            <!-- Skeleton Fallback (Beautiful placeholder) -->
+            <div class="w-full h-96 bg-brand-beige-dim rounded-brand-xl animate-pulse"></div>
+          </div>
+
+          <!-- Vertical stack list of other items (Rendered via JS) -->
+          <div id="other-items-container" class="w-full space-y-4">
+            <!-- Skeletons info -->
+            <div class="w-full h-24 bg-brand-beige-dim rounded-brand-lg animate-pulse"></div>
+            <div class="w-full h-24 bg-brand-beige-dim rounded-brand-lg animate-pulse"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Find Us address section -->
+      <section 
+        id="find-us-section"
+        class="py-16 md:py-24 bg-brand-beige-dim px-6 border-t border-brand-beige-dark/50"
+      >
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          
+          <!-- Detailed info pane -->
+          <div class="space-y-8">
+            <div class="space-y-3">
+              <h2 class="font-serif text-3xl md:text-4xl text-brand-primary font-bold">
+                Find Us
+              </h2>
+              <div class="h-1 w-12 bg-brand-accent rounded"></div>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Address -->
+              <div class="flex gap-4 items-start">
+                <div class="p-3 bg-brand-beige rounded-brand-lg border border-brand-beige-dark/60 text-brand-accent flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="font-sans font-bold text-brand-charcoal text-base">Address</h3>
+                  <p class="font-sans text-sm text-brand-charcoal-muted leading-relaxed">
+                    서울시 종로구 삼청로 123,<br />
+                    The Slow Sip
+                  </p>
+                </div>
+              </div>
+
+              <!-- Opening hours -->
+              <div class="flex gap-4 items-start">
+                <div class="p-3 bg-brand-beige rounded-brand-lg border border-brand-beige-dark/60 text-brand-accent flex-shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="font-sans font-bold text-brand-charcoal text-base">Hours</h3>
+                  <p class="font-sans text-sm text-brand-charcoal-muted2">
+                    Daily 10:00 - 21:00
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- interactive address copy action btn -->
+            <button
+              id="copy-address-btn"
+              class="w-full sm:w-auto px-6 py-3 bg-white border border-brand-beige-dark text-brand-charcoal hover:bg-brand-beige transition-all rounded-brand-lg text-sm font-semibold flex items-center justify-center gap-2 group cursor-pointer shadow-sm"
+            >
+              <i data-lucide="navigation" class="w-4 h-4 text-brand-accent group-hover:rotate-[15deg] transition-transform"></i>
+              <span>Copy Address</span>
+            </button>
+          </div>
+
+          <!-- Right column: Mock iPhone map container -->
+          <div class="flex justify-center">
+            <div class="bg-[#f0dfd5] w-full max-w-[340px] aspect-[3/4] rounded-[2.5rem] p-6 shadow-md border border-[#e4d2c8] flex items-center justify-center relative overflow-hidden group">
+              
+              <!-- Outer device frame -->
+              <div class="bg-white w-full h-full rounded-[2rem] shadow-2xl border-4 border-brand-charcoal overflow-hidden relative flex flex-col justify-between">
+                
+                <!-- Notch/Speaker cover -->
+                <div class="absolute top-0 inset-x-0 h-5 bg-brand-charcoal flex justify-center items-center z-20">
+                  <div class="w-16 h-1 bg-white/20 rounded-full"></div>
+                </div>
+
+                <!-- Custom SVG styled map landscape -->
+                <div class="absolute inset-0 bg-[#f9f5f0] z-0 overflow-hidden">
+                  
+                  <svg class="w-full h-full opacity-60" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <!-- Standard grids -->
+                    <line x1="0" y1="20" x2="100" y2="20" stroke="#f0e9df" stroke-width="0.5" />
+                    <line x1="0" y1="50" x2="100" y2="50" stroke="#f0e9df" stroke-width="0.5" />
+                    <line x1="0" y1="80" x2="100" y2="80" stroke="#f0e9df" stroke-width="0.5" />
+                    <line x1="25" y1="0" x2="25" y2="100" stroke="#f0e9df" stroke-width="0.5" />
+                    <line x1="75" y1="0" x2="75" y2="100" stroke="#f0e9df" stroke-width="0.5" />
+
+                    <!-- Stream line -->
+                    <path d="M 0,90 Q 30,85 50,92 T 100,88" fill="none" stroke="#d0dfdf" stroke-width="6" />
+
+                    <!-- Green hills -->
+                    <path d="M 60,10 Q 75,5 85,20 T 90,40 L 100,40 L 100,0 L 50,0 Z" fill="#e9ebd9" class="opacity-80" />
+                    <path d="M 0,25 Q 15,30 20,45 T 10,65 L 0,65 Z" fill="#e9ebd9" class="opacity-80" />
+
+                    <!-- Yellow streets paths -->
+                    <path d="M 10,0 L 10,100" fill="none" stroke="#eedfc8" stroke-width="3" />
+                    <path d="M 90,0 L 90,100" fill="none" stroke="#eedfc8" stroke-width="3" />
+                    <path d="M 0,40 L 100,40" fill="none" stroke="#eedfc8" stroke-width="3" />
+                    <path d="M 0,70 L 100,70" fill="none" stroke="#eedfc8" stroke-width="3" />
+                    
+                    <!-- Samcheong-ro Avenue -->
+                    <path d="M 0,10 L 40,50 L 55,55 L 70,80 L 80,100" fill="none" stroke="#e8cca7" stroke-width="4" stroke-linecap="round" />
+                    
+                    <!-- Secondary alleys -->
+                    <path d="M 40,50 L 20,40" fill="none" stroke="#fff" stroke-width="1.5" />
+                    <path d="M 55,55 L 80,45" fill="none" stroke="#fff" stroke-width="1.5" />
+                  </svg>
+
+                  <!-- Bouncing Location Pin Pinpoint -->
+                  <div class="absolute top-[52%] left-[48%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+                    
+                    <!-- Expanding background pulse ring -->
+                    <div class="absolute w-12 h-12 rounded-full border-2 border-brand-accent/30 animate-pulse top-1/2 -mt-6 left-1/2 -ml-6"></div>
+                    
+                    <!-- Floating GPS Marker SVG -->
+                    <div class="relative cursor-pointer transition-transform hover:scale-110 active:scale-95 duration-200">
+                      <svg width="32" height="38" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.37 0 0 5.37 0 12C0 19.5 12 30 12 30C12 30 24 19.5 24 12C24 5.37 18.63 0 12 0ZM12 16.5C9.51 16.5 7.5 14.49 7.5 12C7.5 9.51 9.51 7.5 12 7.5C14.49 7.5 16.5 9.51 16.5 12C16.5 14.49 14.49 16.5 12 16.5Z" fill="#934b19" />
+                        <circle cx="12" cy="12" r="3" fill="#faf9f6" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Map Bottom Bar card -->
+                <div class="w-full bg-white/95 backdrop-blur border-t border-brand-beige-dark p-3 z-10 flex justify-between items-center text-[10px] font-sans font-bold text-brand-charcoal-muted mt-auto">
+                  <span class="truncate max-w-[150px]">Samcheong-ro 123</span>
+                  <span class="text-brand-accent">LIVE NAVI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer block -->
+    <footer class="bg-[#f0ede9] py-12 px-6 border-t border-brand-beige-dark/70 text-center select-none">
+      <div class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Large home scroll trigger title -->
+        <a
+          href="#"
+          class="font-serif text-2xl md:text-3xl font-bold text-brand-primary hover:text-brand-accent transition-colors inline-block"
+        >
+          The Slow Sip
+        </a>
+
+        <!-- Menu link bar list -->
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm font-sans font-medium text-brand-charcoal-muted">
+          <a href="#" class="hover:text-brand-accent transition-colors">Our Story</a>
+          <a href="#" class="hover:text-brand-accent transition-colors">Sourcing</a>
+          <a href="#" class="hover:text-brand-accent transition-colors">Careers</a>
+          <a href="#" class="hover:text-brand-accent transition-colors">Privacy</a>
+        </div>
+
+        <!-- Horizontal separator -->
+        <div class="h-px w-16 bg-brand-beige-dark mx-auto"></div>
+
+        <!-- Copyright metrics -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5 text-xs text-brand-charcoal-muted font-sans">
+          <span>&copy; <span id="year-current">2026</span> The Slow Sip.</span>
+          <span class="flex items-center gap-1 justify-center">
+            Crafted for calm.
+            <i data-lucide="heart" class="w-3 h-3 text-brand-accent fill-brand-accent animate-pulse-fast"></i>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 1. LEFT SIDE DRAWER NAVIGATION MENU -->
+    <div id="menu-backdrop" class="hidden fixed inset-0 bg-brand-charcoal z-50 opacity-0 fade-transition"></div>
+    <nav
+      id="menu-drawer"
+      class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#faf9f6] shadow-2xl z-55 p-6 flex flex-col justify-between border-r border-brand-beige-dark drawer-transition"
+      style="transform: translateX(-100%);"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-beige-dark">
+          <span class="font-serif text-xl font-bold text-brand-primary">The Slow Sip</span>
+          <button
+            id="close-menu-btn"
+            class="p-1 rounded-full text-brand-charcoal-muted hover:bg-brand-beige-dim hover:text-brand-charcoal cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="space-y-6">
+          <a
+            href="#"
+            data-scroll-to="hero-section"
+            class="flex items-center gap-3 w-full text-left font-sans text-lg text-brand-charcoal hover:text-brand-accent transition-colors font-medium py-1"
+          >
+            <i data-lucide="coffee" class="w-5 h-5 text-brand-accent"></i>
+            Home
+          </a>
+          <a
+            href="#"
+            data-scroll-to="menu-section"
+            class="flex items-center gap-3 w-full text-left font-sans text-lg text-brand-charcoal hover:text-brand-accent transition-colors font-medium py-1"
+          >
+            <i data-lucide="leaf" class="w-5 h-5 text-brand-accent"></i>
+            Signature Menu
+          </a>
+          <a
+            href="#"
+            data-scroll-to="find-us-section"
+            class="flex items-center gap-3 w-full text-left font-sans text-lg text-brand-charcoal hover:text-brand-accent transition-colors font-medium py-1"
+          >
+            <i data-lucide="book-open" class="w-5 h-5 text-brand-accent"></i>
+            Find Us
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-brand-beige-dim p-4 rounded-brand-lg border border-brand-beige-dark/50">
+        <div class="flex items-center gap-2 mb-2 text-brand-primary font-serif font-bold text-sm">
+          <i data-lucide="heart" class="w-4 h-4 fill-brand-primary text-brand-primary"></i>
+          <span>Our Philosophy</span>
+        </div>
+        <p class="font-sans text-xs text-brand-charcoal-muted leading-relaxed">
+          We believe in slowing down, appreciating the organic aroma, and savoring every artisan sip. Every cup we brew is a moment of calm.
+        </p>
+      </div>
+    </nav>
+
+    <!-- 2. RIGHT SIDE SHOPPING BAG DRAWER -->
+    <div id="cart-backdrop" class="hidden fixed inset-0 bg-brand-charcoal z-50 opacity-0 fade-transition"></div>
+    <div
+      id="cart-drawer"
+      class="fixed top-0 right-0 h-full w-full sm:max-w-md bg-[#faf9f6] shadow-2xl z-55 flex flex-col justify-between border-l border-brand-beige-dark drawer-transition"
+      style="transform: translateX(100%);"
+    >
+      <!-- Cart Drawer Header -->
+      <div class="p-6 border-b border-brand-beige-dark/60 flex items-center justify-between bg-white/50 backdrop-blur-sm">
+        <div class="flex items-center gap-2 text-brand-primary">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <h2 class="font-serif text-xl font-bold">Your Slow Sip</h2>
+        </div>
+        <button
+          id="close-cart-btn"
+          class="p-1.5 rounded-full text-brand-charcoal-muted hover:bg-brand-beige-dim hover:text-brand-charcoal transition-colors cursor-pointer"
+          aria-label="Close cart"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Scroller product pane -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-4">
+        
+        <!-- Empty Cart Display view -->
+        <div id="cart-empty-view" class="flex flex-col items-center justify-center text-center h-full py-16 text-brand-charcoal-muted">
+          <i data-lucide="shopping-bag" class="w-12 h-12 stroke-1 mb-4 opacity-50"></i>
+          <p class="font-serif text-lg font-medium text-brand-primary mb-1">Your bag is empty</p>
+          <p class="font-sans text-xs max-w-[200px] leading-relaxed">
+            Scroll through our signature menu and add elements of calm to your sip.
+          </p>
+        </div>
+
+        <!-- Product entries container (populating dyn dynamically) -->
+        <div id="cart-list-container" class="space-y-4"></div>
+
+        <!-- Success Visual (Shown after secure checkout) -->
+        <div id="checkout-success-view" class="hidden flex flex-col items-center justify-center text-center py-12 px-4 h-full">
+          <div class="w-16 h-16 rounded-full bg-brand-sage-light flex items-center justify-center text-brand-sage mb-6 animate-bounce-subtle">
+            <i data-lucide="heart" class="w-8 h-8 fill-brand-sage text-brand-sage"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-brand-primary mb-2">
+            Warmly Prepared
+          </h3>
+          <p class="font-sans text-sm text-brand-charcoal-muted max-w-xs leading-relaxed mb-8">
+            Your quiet moment is being crafted. Your signature espresso and buttery croissant will be ready shortly.
+          </p>
+          <button
+            id="reset-cart-btn"
+            class="w-full py-3 bg-brand-primary hover:bg-brand-primary-hover text-brand-beige font-sans font-semibold rounded-full shadow transition-all duration-300 cursor-pointer"
+          >
+            Return to Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Checkout Subtotal area (Only if items exists) -->
+      <div id="cart-bottom-container" class="hidden p-6 border-t border-brand-beige-dark bg-white/70 backdrop-blur-sm space-y-4">
+        <div class="flex justify-between items-center text-brand-charcoal">
+          <span class="font-sans text-sm font-medium">Subtotal</span>
+          <span id="subtotal-price" class="font-serif text-xl font-bold text-brand-primary">
+            0 KRW
+          </span>
+        </div>
+        
+        <p class="font-sans text-[11px] text-brand-charcoal-muted text-center leading-relaxed">
+          Calculated carefully. Standard VAT included. Takeout cup discounts apply automatically.
+        </p>
+
+        <button
+          id="checkout-trigger-btn"
+          class="w-full py-3.5 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-brand-charcoal/40 text-brand-beige font-sans font-bold text-sm tracking-wider uppercase rounded-full shadow hover:shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all duration-300"
+        >
+          <!-- Loader indicator -->
+          <div class="hidden w-5 h-5 rounded-full border-2 border-white/20 border-t-white animate-spin"></div>
+          <span>Secure Quiet Checkout</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inject Lucide icons from official unpkg cdn -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/script.js"></script>
+    <script>
+      // Automatically keep the footer copyright year up-to-date
+      document.getElementById('year-current').innerText = new Date().getFullYear();
+    </script>
+  </body>
+</html>
